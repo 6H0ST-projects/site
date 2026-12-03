@@ -1,0 +1,52 @@
+{
+  "format": "GPAC-ASSEMBLY/1",
+  "recipe": {
+    "gram": [[100, 0, 0], [0, 100, 0], [0, 0, 100]],
+    "components": [
+      {
+        "id": "fixed", "z": 14,
+        "shape": {
+          "kind": "cage", "geometry": "cube",
+          "center": ["1/2", "1/2", "1/2"], "radii": ["1/10", "1/10", "1/10"]
+        }
+      },
+      {
+        "id": "left", "z": 14,
+        "shape": {
+          "kind": "cage", "geometry": "cube",
+          "center": ["1/2", "1/2", "1/2"], "radii": ["1/10", "1/10", "1/10"]
+        }
+      },
+      {
+        "id": "right", "z": 14,
+        "shape": {
+          "kind": "cage", "geometry": "cube",
+          "center": ["1/2", "1/2", "1/2"], "radii": ["1/10", "1/10", "1/10"]
+        }
+      }
+    ]
+  },
+  "anchors": {
+    "fixed": {"bottom": 0, "top": 1},
+    "left":  {"bottom": 0, "top": 1},
+    "right": {"bottom": 0, "top": 1}
+  },
+  "placements": [
+    {
+      "component": "left",
+      "rotation": [["-3/5", "-4/5", 0], ["4/5", "-3/5", 0], [0, 0, 1]],
+      "attach": [
+        {"anchor": "bottom", "to": "fixed/bottom", "image": [0, 0, 0]},
+        {"anchor": "top", "to": "fixed/top", "image": [0, 0, 0]}
+      ]
+    },
+    {
+      "component": "right",
+      "rotation": [["-3/5", "4/5", 0], ["-4/5", "-3/5", 0], [0, 0, 1]],
+      "attach": [
+        {"anchor": "bottom", "to": "fixed/bottom", "image": [0, 0, 0]},
+        {"anchor": "top", "to": "fixed/top", "image": [0, 0, 0]}
+      ]
+    }
+  ]
+}

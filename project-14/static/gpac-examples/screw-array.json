@@ -1,0 +1,19 @@
+{
+  "gram": [[256, 0, 0], [0, 256, 0], [0, 0, 144]],
+  "components": [{
+    "id": "towers", "z": 14,
+    "shape": {
+      "kind": "repeat", "counts": [2, 2, 1],
+      "vectors": [["1/2", 0, 0], [0, "1/2", 0], [0, 0, 1]],
+      "motif": {
+        "kind": "screw", "steps": 4,
+        "rotation": [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
+        "translation": ["1/2", 0, "1/4"],
+        "motif": {
+          "kind": "cage", "geometry": "octahedron",
+          "center": ["3/8", "1/4", "1/8"], "radii": ["3/32", "1/16", "1/10"]
+        }
+      }
+    }
+  }]
+}
