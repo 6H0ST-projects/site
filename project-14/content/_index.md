@@ -8,16 +8,16 @@ textColor: "#000"
 sidebarText: "If I could give one piece of advice to new researchers, it would be to never stop looking for new avenues of research. On top of what you have been given, ask yourself, what might be necessary ten years from now? What will society need? Find your own research theme, and every day, little by little, you have to keep working on it."
 ---
 
-→ [**About Us**](/about-us/)
+→ [About Us](/about-us/)
 
-→ [**GPSK-300**](/gpsk-300/)
+→ [GPSK-300](/gpsk-300/)
 
-→ [**Rare-Earth-Free MAE Screening Dataset**](/magnet-anisotropy-dataset/)
+→ [Rare-Earth-Free MAE Screening Dataset](/magnet-anisotropy-dataset/)
 
-→ [**GPAC**](/gpac/)
+→ [GPAC](/gpac/)
 
-→ [**SOC-Enabled SCF Trajectories Dataset**](/soc-scf-trajectories/)
+→ [SOC-Enabled SCF Trajectories Dataset](/soc-scf-trajectories/)
 
-→ [**REMAG**](/remag/)
+→ [REMAG](/remag/)
 
-→ [**Quantum-VYVANSE**](/quantum-vyvanse/)
+→ [Quantum-VYVANSE](/quantum-vyvanse/)
