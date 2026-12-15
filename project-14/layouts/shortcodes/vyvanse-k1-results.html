@@ -1,0 +1,63 @@
+{{- $data := readFile "static/data/vyvanse/benchmark-data.json" | transform.Unmarshal -}}
+<aside class="vyv-card" id="k1-verification" aria-labelledby="k1-verification-title">
+  <div class="vyv-figure-title" id="k1-verification-title">Single-orientation K<sub>1</sub> DFPT across five magnetic cells</div>
+  <p>Each run performs one ground-state SCF along z under smooth MC-PBE followed by the co-moving U(θ) DFPT response inside <code>pw.x</code>. All three estimators agree, the transverse moment constraint holds below 2×10<sup>−12</sup> μ<sub>B</sub>, and atomic contributions sum to K<sub>1</sub><sup>HF</sup>.</p>
+  <div class="vyv-table-wrap">
+    <table class="vyv-table-compact">
+      <thead>
+        <tr>
+          <th scope="col">System</th>
+          <th scope="col">Total<br><small>DFPT</small></th>
+          <th scope="col">FGMRES</th>
+          <th scope="col">K<sub>1</sub><sup>HF</sup><br><small>meV</small></th>
+          <th scope="col">|HF−Var|</th>
+          <th scope="col">|HF−Ward|</th>
+          <th scope="col">|∑K<sub>1,I</sub>−HF|</th>
+          <th scope="col">|M<sub>1</sub><sup>⊥</sup>|<br><small>μ<sub>B</sub></small></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $k := $data.feature2_k1_dfpt.cases }}
+        <tr>
+          <th scope="row">{{ $k.label }}{{ if $k.vs_upstream_2dir }}<small class="vyv-accent">{{ $k.vs_upstream_2dir }} vs 2-dir</small>{{ end }}</th>
+          <td>{{ printf "%.2f" $k.total_s }} s<small class="vyv-muted">{{ printf "%.2f" $k.dfpt_s }} s</small></td>
+          <td>{{ $k.fgmres_iters }}</td>
+          <td class="vyv-accent">{{ $k.K1_HF_meV }}</td>
+          <td>{{ $k.hf_var_meV }}</td>
+          <td>{{ $k.hf_ward_meV }}</td>
+          <td>{{ $k.site_err_meV }}</td>
+          <td>{{ $k.m1_perp_muB }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  <p class="vyv-card-note">Speedups on hcp-Co (4.61×) and YCo₅ 6³ (2.60×) compare total single-orientation SCF + DFPT wall time against upstream QE 7.6 two-direction SCF finite differences (139.11 s and 187.50 s for z + a90).</p>
+
+  <details class="vyv-history" open>
+    <summary>Atomic site decomposition for YCo₅ (10×10×8 k-mesh · K<sub>1</sub> = +1.441413 meV/f.u.)</summary>
+    <p>Each atom's bare second-order SOC curvature K<sub>1,I</sub><sup>(2)</sup> cancels almost completely against its first-order self-consistent response K<sub>1,I</sub><sup>(1)</sup>, leaving the net anisotropy per site with a 5.90×10<sup>−15</sup> meV residual against K<sub>1</sub><sup>HF</sup>.</p>
+    <div class="vyv-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Atom</th>
+            <th scope="col">Wyckoff site</th>
+            <th scope="col">K<sub>1,I</sub><sup>(2)</sup> (meV)</th>
+            <th scope="col">K<sub>1,I</sub><sup>(1)</sup> (meV)</th>
+            <th scope="col">Net K<sub>1,I</sub> (meV)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1 · Y</th><td>1a</td><td>+61.5523</td><td>−61.5117</td><td>+0.0406</td></tr>
+          <tr><th scope="row">2 · Co</th><td>2c</td><td>+28.9513</td><td>−28.6895</td><td class="vyv-accent">+0.2618</td></tr>
+          <tr><th scope="row">3 · Co</th><td>2c</td><td>+28.9513</td><td>−28.6895</td><td class="vyv-accent">+0.2618</td></tr>
+          <tr><th scope="row">4 · Co</th><td>3g</td><td>+28.5467</td><td>−28.1841</td><td class="vyv-accent">+0.3627</td></tr>
+          <tr><th scope="row">5 · Co</th><td>3g</td><td>+28.8939</td><td>−28.6366</td><td class="vyv-accent">+0.2573</td></tr>
+          <tr><th scope="row">6 · Co</th><td>3g</td><td>+28.8939</td><td>−28.6366</td><td class="vyv-accent">+0.2573</td></tr>
+          <tr><th scope="row">Total</th><td>6 atoms</td><td>+205.7894</td><td>−204.3480</td><td class="vyv-accent">+1.4414</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</aside>

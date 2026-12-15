@@ -1,0 +1,529 @@
+{
+  "hardware": "NVIDIA H100 NVL (94 GiB), NVIDIA HPC SDK 25.5 / CUDA 12.9, single rank (-np 1, OMP_NUM_THREADS=1)",
+  "baseline": "Pinned unmodified upstream Quantum ESPRESSO 7.6 GPU (commit 9f93ddec427d2b9a45bb72d828c6d324f62fcabd)",
+  "dm_qe_base": "Discovered Materials dm_qe commit 459623780 (GPL-2.0-or-later)",
+  "soc_scf": {
+    "geomean_speedup": 8.84,
+    "aggregate_upstream_s": 1540.49,
+    "aggregate_vyvanse_s": 183.69,
+    "aggregate_speedup": 8.39,
+    "cases": [
+      {
+        "id": "hcp_co_12/z",
+        "label": "hcp-Co (m \u2225 c)",
+        "scope": "2 atoms \u00b7 12\u00d712\u00d78 k \u00b7 40 bands",
+        "upstream_s": 43.19,
+        "vyvanse_s": 4.9,
+        "speedup": 8.82,
+        "upstream_iters": 12,
+        "vyvanse_iters": 10,
+        "abs_dE_Ry": "0.0e+00",
+        "upstream_vram_MiB": 1987,
+        "vyvanse_vram_MiB": 3365,
+        "delta_vram_MiB": 1378
+      },
+      {
+        "id": "hcp_co_12/a90",
+        "label": "hcp-Co (m \u2225 a)",
+        "scope": "2 atoms \u00b7 12\u00d712\u00d78 k \u00b7 40 bands",
+        "upstream_s": 95.92,
+        "vyvanse_s": 6.38,
+        "speedup": 15.03,
+        "upstream_iters": 12,
+        "vyvanse_iters": 10,
+        "abs_dE_Ry": "0.0e+00",
+        "upstream_vram_MiB": 1989,
+        "vyvanse_vram_MiB": 3791,
+        "delta_vram_MiB": 1802
+      },
+      {
+        "id": "yco5_6/z",
+        "label": "YCo\u2085 6\u00b3 (m \u2225 c)",
+        "scope": "6 atoms \u00b7 6\u00d76\u00d76 k \u00b7 120 bands",
+        "upstream_s": 63.64,
+        "vyvanse_s": 9.04,
+        "speedup": 7.04,
+        "upstream_iters": 21,
+        "vyvanse_iters": 16,
+        "abs_dE_Ry": "0.0e+00",
+        "upstream_vram_MiB": 2407,
+        "vyvanse_vram_MiB": 5411,
+        "delta_vram_MiB": 3004
+      },
+      {
+        "id": "yco5_6/a90",
+        "label": "YCo\u2085 6\u00b3 (m \u2225 a)",
+        "scope": "6 atoms \u00b7 6\u00d76\u00d76 k \u00b7 120 bands",
+        "upstream_s": 123.86,
+        "vyvanse_s": 12.32,
+        "speedup": 10.05,
+        "upstream_iters": 23,
+        "vyvanse_iters": 17,
+        "abs_dE_Ry": "0.0e+00",
+        "upstream_vram_MiB": 2409,
+        "vyvanse_vram_MiB": 6427,
+        "delta_vram_MiB": 4018
+      },
+      {
+        "id": "yfe11ti_2/z",
+        "label": "YFe\u2081\u2081Ti 2\u00b3 (m \u2225 c)",
+        "scope": "13 atoms \u00b7 2\u00d72\u00d72 k \u00b7 224 bands",
+        "upstream_s": 77.49,
+        "vyvanse_s": 11.84,
+        "speedup": 6.54,
+        "upstream_iters": 46,
+        "vyvanse_iters": 21,
+        "abs_dE_Ry": "3.0e-08",
+        "upstream_vram_MiB": 3133,
+        "vyvanse_vram_MiB": 6313,
+        "delta_vram_MiB": 3180
+      },
+      {
+        "id": "yco5_10/z",
+        "label": "YCo\u2085 10\u00b3 (m \u2225 c)",
+        "scope": "6 atoms \u00b7 10\u00d710\u00d78 k \u00b7 120 bands",
+        "upstream_s": 150.75,
+        "vyvanse_s": 15.04,
+        "speedup": 10.02,
+        "upstream_iters": 19,
+        "vyvanse_iters": 17,
+        "abs_dE_Ry": "1.0e-08",
+        "upstream_vram_MiB": 2413,
+        "vyvanse_vram_MiB": 7259,
+        "delta_vram_MiB": 4846
+      },
+      {
+        "id": "yfe11ti_4/z",
+        "label": "YFe\u2081\u2081Ti 4\u00b3 (m \u2225 c)",
+        "scope": "13 atoms \u00b7 4\u00d74\u00d74 k \u00b7 224 bands",
+        "upstream_s": 387.24,
+        "vyvanse_s": 25.49,
+        "speedup": 15.19,
+        "upstream_iters": 48,
+        "vyvanse_iters": 20,
+        "abs_dE_Ry": "0.0e+00",
+        "upstream_vram_MiB": 3249,
+        "vyvanse_vram_MiB": 9283,
+        "delta_vram_MiB": 6034
+      },
+      {
+        "id": "fe32_soc/z",
+        "label": "Fe\u2083\u2082 SOC (m \u2225 z)",
+        "scope": "32 atoms \u00b7 2\u00d72\u00d72 k \u00b7 320 bands",
+        "upstream_s": 99.09,
+        "vyvanse_s": 17.32,
+        "speedup": 5.72,
+        "upstream_iters": 32,
+        "vyvanse_iters": 14,
+        "abs_dE_Ry": "3.0e-08",
+        "upstream_vram_MiB": 7067,
+        "vyvanse_vram_MiB": 9675,
+        "delta_vram_MiB": 2608
+      },
+      {
+        "id": "fe64_soc/z",
+        "label": "Fe\u2086\u2084 SOC (m \u2225 z)",
+        "scope": "64 atoms \u00b7 \u0393 \u00b7 640 bands",
+        "upstream_s": 499.31,
+        "vyvanse_s": 81.36,
+        "speedup": 6.14,
+        "upstream_iters": 45,
+        "vyvanse_iters": 15,
+        "abs_dE_Ry": "2.0e-08",
+        "upstream_vram_MiB": 21413,
+        "vyvanse_vram_MiB": 21179,
+        "delta_vram_MiB": -234
+      }
+    ],
+    "mps_cases": [
+      {
+        "id": "hcp_co_12/z",
+        "nk": 4,
+        "upstream_s": 43.19,
+        "mps_s": 5.42,
+        "speedup": 7.97,
+        "iters": 10,
+        "abs_dE_Ry": "0.0e+00",
+        "vram_MiB": 8262
+      },
+      {
+        "id": "hcp_co_12/a90",
+        "nk": 4,
+        "upstream_s": 95.92,
+        "mps_s": 6.54,
+        "speedup": 14.66,
+        "iters": 10,
+        "abs_dE_Ry": "0.0e+00",
+        "vram_MiB": 8750
+      },
+      {
+        "id": "yco5_6/z",
+        "nk": 4,
+        "upstream_s": 63.64,
+        "mps_s": 9.16,
+        "speedup": 6.95,
+        "iters": 17,
+        "abs_dE_Ry": "0.0e+00",
+        "vram_MiB": 10532
+      },
+      {
+        "id": "yco5_6/a90",
+        "nk": 4,
+        "upstream_s": 123.86,
+        "mps_s": 11.81,
+        "speedup": 10.49,
+        "iters": 18,
+        "abs_dE_Ry": "0.0e+00",
+        "vram_MiB": 11398
+      },
+      {
+        "id": "yfe11ti_2/z",
+        "nk": 2,
+        "upstream_s": 77.49,
+        "mps_s": 10.28,
+        "speedup": 7.54,
+        "iters": 20,
+        "abs_dE_Ry": "0.0e+00",
+        "vram_MiB": 7592
+      },
+      {
+        "id": "yco5_10/z",
+        "nk": 8,
+        "upstream_s": 150.75,
+        "mps_s": 15.29,
+        "speedup": 9.86,
+        "iters": 17,
+        "abs_dE_Ry": "1.0e-08",
+        "vram_MiB": 21324
+      },
+      {
+        "id": "yfe11ti_4/z",
+        "nk": 4,
+        "upstream_s": 387.24,
+        "mps_s": 24.05,
+        "speedup": 16.1,
+        "iters": 20,
+        "abs_dE_Ry": "0.0e+00",
+        "vram_MiB": 17096
+      },
+      {
+        "id": "fe32_soc/z",
+        "nk": 3,
+        "upstream_s": 99.09,
+        "mps_s": 18.23,
+        "speedup": 5.44,
+        "iters": 14,
+        "abs_dE_Ry": "9.0e-08",
+        "vram_MiB": 23711
+      }
+    ]
+  },
+  "nc_exx_soc": [
+    {
+      "id": "si_hse_soc_4k",
+      "label": "Si \u00b7 HSE06 + SOC (4\u00b3 k, 2\u00b3 q)",
+      "scope": "50 Ry \u00b7 norm-conserving \u00b7 noncolin + SOC",
+      "upstream_s": 51.17,
+      "upstream_timeout": false,
+      "vyvanse_s": 4.36,
+      "vyvanse_sp1_s": 4.41,
+      "speedup": 11.7,
+      "speedup_prefix": "",
+      "exxinit_up": "45.68s",
+      "exxinit_vy": "0.15s",
+      "abs_dE_Ry": "0.00e+00"
+    },
+    {
+      "id": "si_hse_soc_6k",
+      "label": "Si \u00b7 HSE06 + SOC (6\u00b3 k, 2\u00b3 q)",
+      "scope": "50 Ry \u00b7 216 k+q \u00b7 noncolin + SOC",
+      "upstream_s": 243.52,
+      "upstream_timeout": false,
+      "vyvanse_s": 5.12,
+      "vyvanse_sp1_s": 5.22,
+      "speedup": 47.6,
+      "speedup_prefix": "",
+      "exxinit_up": "231.12s",
+      "exxinit_vy": "0.18s",
+      "abs_dE_Ry": "0.00e+00"
+    },
+    {
+      "id": "au_hse_soc_4k",
+      "label": "fcc-Au 5d \u00b7 HSE06 + SOC (4\u00b3 k, 2\u00b3 q)",
+      "scope": "60 Ry \u00b7 metallic 5d \u00b7 noncolin + SOC",
+      "upstream_s": 222.07,
+      "upstream_timeout": false,
+      "vyvanse_s": 7.09,
+      "vyvanse_sp1_s": 7.04,
+      "speedup": 31.3,
+      "speedup_prefix": "",
+      "exxinit_up": "210.12s",
+      "exxinit_vy": "0.14s",
+      "abs_dE_Ry": "0.00e+00"
+    },
+    {
+      "id": "mos2_1l_hse_soc",
+      "label": "Monolayer MoS\u2082 \u00b7 HSE06 + SOC (6\u00d76\u00d71 k)",
+      "scope": "50 Ry \u00b7 2D transition-metal dichalcogenide",
+      "upstream_s": 360.02,
+      "upstream_timeout": true,
+      "vyvanse_s": 15.63,
+      "vyvanse_sp1_s": 14.97,
+      "speedup": 23.0,
+      "speedup_prefix": ">",
+      "exxinit_up": null,
+      "exxinit_vy": "0.36s",
+      "abs_dE_Ry": null
+    },
+    {
+      "id": "co_hse_soc_mag",
+      "label": "hcp-Co \u00b7 HSE06 + SOC + domag (4\u00d74\u00d72 k)",
+      "scope": "60 Ry \u00b7 ferromagnetic \u00b7 domag = .true.",
+      "upstream_s": 360.02,
+      "upstream_timeout": true,
+      "vyvanse_s": 17.69,
+      "vyvanse_sp1_s": 17.45,
+      "speedup": 20.4,
+      "speedup_prefix": ">",
+      "exxinit_up": null,
+      "exxinit_vy": "0.86s",
+      "abs_dE_Ry": null
+    },
+    {
+      "id": "co_hse_soc_mag_exact_q1",
+      "label": "hcp-Co \u00b7 HSE06 + SOC + domag (2\u00d72\u00d71, 1\u00b3 q)",
+      "scope": "60 Ry \u00b7 converged exact-parity check",
+      "upstream_s": 14.41,
+      "upstream_timeout": false,
+      "vyvanse_s": 5.58,
+      "vyvanse_sp1_s": null,
+      "speedup": 2.6,
+      "speedup_prefix": "",
+      "exxinit_up": "5.97s",
+      "exxinit_vy": "0.14s",
+      "abs_dE_Ry": "0.00e+00"
+    }
+  ],
+  "hybrids_and_ph": [
+    {
+      "id": "si_hse_us_col",
+      "label": "Si USPP \u00b7 HSE06 (6\u00b3 k, 2\u00b3 q)",
+      "scope": "35 Ry \u00b7 ultrasoft EXX (dm_qe base)",
+      "upstream_s": 85.29,
+      "upstream_timeout": false,
+      "vyvanse_s": 4.29,
+      "speedup": 19.88,
+      "speedup_prefix": ""
+    },
+    {
+      "id": "si8_hse_us_4k",
+      "label": "Si\u2088 USPP \u00b7 HSE06 (8 atoms, 4\u00b3 k)",
+      "scope": "35 Ry \u00b7 timed out at 600 s upstream",
+      "upstream_s": 600.0,
+      "upstream_timeout": true,
+      "vyvanse_s": 21.0,
+      "speedup": 28.57,
+      "speedup_prefix": ">"
+    },
+    {
+      "id": "si_hse_nc_10k",
+      "label": "Si NC \u00b7 HSE06 (10\u00b3 k, 2\u00b3 q)",
+      "scope": "60 Ry \u00b7 batched collinear EXX",
+      "upstream_s": 25.33,
+      "upstream_timeout": false,
+      "vyvanse_s": 5.87,
+      "speedup": 4.32,
+      "speedup_prefix": ""
+    },
+    {
+      "id": "mos2_1l_hse_col",
+      "label": "Monolayer MoS\u2082 \u00b7 HSE06 (6\u00d76\u00d71 k)",
+      "scope": "50 Ry \u00b7 collinear hybrid",
+      "upstream_s": 15.23,
+      "upstream_timeout": false,
+      "vyvanse_s": 6.57,
+      "speedup": 2.32,
+      "speedup_prefix": ""
+    },
+    {
+      "id": "fe16_col_pbe",
+      "label": "Fe\u2081\u2086 \u00b7 collinear PBE (nspin=2, 4\u00b3 k)",
+      "scope": "80 Ry \u00b7 27 \u2192 15 SCF iterations",
+      "upstream_s": 39.41,
+      "upstream_timeout": false,
+      "vyvanse_s": 14.49,
+      "speedup": 2.72,
+      "speedup_prefix": ""
+    },
+    {
+      "id": "si_ph_gamma",
+      "label": "Si \u00b7 ph.x at \u0393 (epsil = .true.)",
+      "scope": "GPU DFPT (dm_qe base) \u00b7 4.19\u00d7 PH",
+      "upstream_s": 11.0,
+      "upstream_timeout": false,
+      "vyvanse_s": 3.34,
+      "speedup": 3.29,
+      "speedup_prefix": ""
+    },
+    {
+      "id": "si_ph_q",
+      "label": "Si \u00b7 ph.x at q = (0.3, 0.2, 0.1)",
+      "scope": "GPU DFPT (dm_qe base) \u00b7 14.9\u00d7 PH",
+      "upstream_s": 59.87,
+      "upstream_timeout": false,
+      "vyvanse_s": 4.91,
+      "speedup": 12.19,
+      "speedup_prefix": ""
+    }
+  ],
+  "feature1_mcpbe": {
+    "gpu_vs_host_err": "4.44e-16",
+    "hessian_sym_err": "4.41e-15",
+    "grad_fd_err": "2.09e-09",
+    "ker_v_fd_err": "1.57e-09",
+    "ker_h_fd_err": "1.27e-11",
+    "n_clamped": 0,
+    "so3_dE_uEv": "0.0000"
+  },
+  "feature2_k1_dfpt": {
+    "cases": [
+      {
+        "id": "hcp_co_12",
+        "label": "hcp-Co (12\u00d712\u00d78)",
+        "total_s": 30.15,
+        "dfpt_s": 21.03,
+        "fgmres_iters": 9,
+        "K1_HF_meV": "-0.009567",
+        "hf_var_meV": "1.20e-11",
+        "hf_ward_meV": "6.90e-07",
+        "site_err_meV": "5.90e-15",
+        "m1_perp_muB": "1.63e-18",
+        "vs_upstream_2dir": "4.61\u00d7"
+      },
+      {
+        "id": "yco5_6",
+        "label": "YCo\u2085 (6\u00d76\u00d76)",
+        "total_s": 72.06,
+        "dfpt_s": 54.86,
+        "fgmres_iters": 12,
+        "K1_HF_meV": "+1.332247",
+        "hf_var_meV": "9.56e-10",
+        "hf_ward_meV": "1.74e-05",
+        "site_err_meV": "0.00e+00",
+        "m1_perp_muB": "2.09e-15",
+        "vs_upstream_2dir": "2.60\u00d7"
+      },
+      {
+        "id": "yfe11ti_2",
+        "label": "YFe\u2081\u2081Ti (2\u00d72\u00d72)",
+        "total_s": 63.51,
+        "dfpt_s": 51.21,
+        "fgmres_iters": 20,
+        "K1_HF_meV": "-0.894662",
+        "hf_var_meV": "4.51e-10",
+        "hf_ward_meV": "6.84e-05",
+        "site_err_meV": "2.95e-15",
+        "m1_perp_muB": "1.78e-12",
+        "vs_upstream_2dir": null
+      },
+      {
+        "id": "yco5_10",
+        "label": "YCo\u2085 (10\u00d710\u00d78)",
+        "total_s": 187.22,
+        "dfpt_s": 137.64,
+        "fgmres_iters": 9,
+        "K1_HF_meV": "+1.441413",
+        "hf_var_meV": "1.00e-09",
+        "hf_ward_meV": "2.28e-05",
+        "site_err_meV": "5.90e-15",
+        "m1_perp_muB": "7.32e-15",
+        "vs_upstream_2dir": null
+      },
+      {
+        "id": "yfe11ti_4",
+        "label": "YFe\u2081\u2081Ti (4\u00d74\u00d74)",
+        "total_s": 212.26,
+        "dfpt_s": 167.32,
+        "fgmres_iters": 17,
+        "K1_HF_meV": "+0.127541",
+        "hf_var_meV": "1.51e-11",
+        "hf_ward_meV": "9.16e-06",
+        "site_err_meV": "3.39e-14",
+        "m1_perp_muB": "8.24e-13",
+        "vs_upstream_2dir": null
+      }
+    ],
+    "yco5_10_sites": [
+      {
+        "atom": 1,
+        "species": "Y",
+        "v2_meV": 61.55232002,
+        "v1_meV": -61.51171908,
+        "total_meV": 0.04060095
+      },
+      {
+        "atom": 2,
+        "species": "Co",
+        "v2_meV": 28.9512872,
+        "v1_meV": -28.68947452,
+        "total_meV": 0.26181268
+      },
+      {
+        "atom": 3,
+        "species": "Co",
+        "v2_meV": 28.9512872,
+        "v1_meV": -28.68947452,
+        "total_meV": 0.26181268
+      },
+      {
+        "atom": 4,
+        "species": "Co",
+        "v2_meV": 28.54673669,
+        "v1_meV": -28.18405126,
+        "total_meV": 0.36268543
+      },
+      {
+        "atom": 5,
+        "species": "Co",
+        "v2_meV": 28.89387989,
+        "v1_meV": -28.63662919,
+        "total_meV": 0.2572507
+      },
+      {
+        "atom": 6,
+        "species": "Co",
+        "v2_meV": 28.89387989,
+        "v1_meV": -28.63662919,
+        "total_meV": 0.2572507
+      }
+    ]
+  },
+  "feature3_opencore_4f": {
+    "smco5": {
+      "delta0_leak_e": 0.5164,
+      "delta25_leak_e": 0.0026,
+      "leak_reduction": 197,
+      "total_wall_s": 119.12,
+      "vram_MiB": 6355,
+      "B20_meV": -49.19,
+      "Bex_T": 481.7,
+      "ci_dim": 2002,
+      "K1_300K_meV": 15.35,
+      "K1_300K_MJm3": 28.59
+    },
+    "nd2fe14b": {
+      "scf_wall_s": 413.77,
+      "scf_iters": 30,
+      "vram_MiB": 21713,
+      "Nd4f_B20_meV": 40.98,
+      "Nd4f_Bex_T": 679.43,
+      "Nd4g_B20_meV": 77.99,
+      "Nd4g_Bex_T": 729.42,
+      "ci_dim": 364,
+      "theta_10K_deg": 25.0,
+      "T_SR_K": 124.9,
+      "K1_300K_meV": 7.818,
+      "K1_300K_MJm3": 5.3
+    }
+  }
+}

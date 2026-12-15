@@ -1,0 +1,14 @@
+{{- $id := .Get "id" -}}
+{{- $scope := .Get "scope" -}}
+<figure class="vyv-figure" id="figure-{{ $id }}">
+  <div class="vyv-figure-title">{{ .Get "title" }}</div>
+  {{ with $scope }}<div class="vyv-figure-scope">{{ . }}</div>{{ end }}
+  <div class="vyv-diagram-frame">
+    {{ with resources.Get (printf "vyvanse/%s.svg" $id) }}
+      {{ .Content | safeHTML }}
+    {{ else }}
+      {{ errorf "Missing Quantum-VYVANSE diagram: %s" $id }}
+    {{ end }}
+  </div>
+  <figcaption><strong>Figure {{ .Get "number" }}.</strong> {{ .Inner | markdownify }}</figcaption>
+</figure>

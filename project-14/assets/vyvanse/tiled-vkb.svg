@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 205" role="img" aria-labelledby="fig2-title fig2-desc" style="font-family:inherit">
+<title id="fig2-title">1D phase-tiled nonlocal projectors</title>
+<desc id="fig2-desc">Instead of storing a massive quadratic projector table in GPU memory, Quantum-VYVANSE keeps three tiny 1D x, y, and z phase strips and radial atomic shapes, multiplying them on the fly into compact on-chip GPU tiles.</desc>
+<defs>
+  <marker id="v2-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#FF0860" stroke-width="1.4"/></marker>
+</defs>
+<rect x="1" y="1" width="598" height="203" rx="4" fill="#FFFFFF" stroke="#E5E8ED"/>
+
+<!-- Left: Compact 1D Factors -->
+<text x="108" y="30" font-size="11" fill="#68717B" text-anchor="middle" font-weight="700">COMPACT 1D INGREDIENTS</text>
+
+<rect x="26" y="44" width="164" height="24" rx="3" fill="#FFF1F6" stroke="#FF0860"/>
+<text x="108" y="60" font-size="11.5" fill="#252830" text-anchor="middle">1D x-axis phases</text>
+
+<rect x="26" y="76" width="164" height="24" rx="3" fill="#FFF1F6" stroke="#FF0860"/>
+<text x="108" y="92" font-size="11.5" fill="#252830" text-anchor="middle">1D y-axis phases</text>
+
+<rect x="26" y="108" width="164" height="24" rx="3" fill="#FFF1F6" stroke="#FF0860"/>
+<text x="108" y="124" font-size="11.5" fill="#252830" text-anchor="middle">1D z-axis phases</text>
+
+<rect x="26" y="140" width="164" height="24" rx="3" fill="#F7F8FA" stroke="#CAD0D6"/>
+<text x="108" y="156" font-size="11.5" fill="#68717B" text-anchor="middle">Atomic radial &amp; angular shapes</text>
+
+<!-- Brackets / arrows merging into tile -->
+<path d="M194 56 H214 V152 H194 M194 88 H214 M194 120 H214" fill="none" stroke="#FF0860" stroke-width="1.4"/>
+<path d="M214 104 H234" fill="none" stroke="#FF0860" stroke-width="1.5" marker-end="url(#v2-arr)"/>
+
+<!-- Middle: On-Chip Tile -->
+<rect x="240" y="44" width="156" height="120" rx="4" fill="#FFF1F6" stroke="#FF0860" stroke-width="1.4"/>
+<text x="318" y="66" font-size="11" fill="#FF0860" text-anchor="middle" font-weight="700">ON-CHIP GPU TILE</text>
+<!-- Small 3x3 grid icon -->
+<g fill="#FFFFFF" stroke="#FF0860" stroke-width="1">
+  <rect x="285" y="77" width="20" height="15"/><rect x="308" y="77" width="20" height="15"/><rect x="331" y="77" width="20" height="15"/>
+  <rect x="285" y="95" width="20" height="15"/><rect x="308" y="95" width="20" height="15"/><rect x="331" y="95" width="20" height="15"/>
+</g>
+<text x="318" y="131" font-size="11.5" fill="#252830" text-anchor="middle">Multiply x · y · z</text>
+<text x="318" y="147" font-size="11.5" fill="#252830" text-anchor="middle">on the fly, then discard</text>
+
+<!-- Arrow to Wavefunction -->
+<path d="M400 104 H432" fill="none" stroke="#FF0860" stroke-width="1.5" marker-end="url(#v2-arr)"/>
+
+<!-- Right: Applied immediately -->
+<rect x="438" y="54" width="138" height="100" rx="4" fill="#FFFFFF" stroke="#252830" stroke-width="1.2"/>
+<text x="507" y="77" font-size="11" fill="#68717B" text-anchor="middle" font-weight="700">RESULT</text>
+<text x="507" y="100" font-size="12.5" fill="#252830" text-anchor="middle" font-weight="700">Applied directly</text>
+<text x="507" y="117" font-size="11.5" fill="#68717B" text-anchor="middle">No full projector table</text>
+<text x="507" y="133" font-size="11.5" fill="#68717B" text-anchor="middle">stored in GPU memory</text>
+
+<text x="300" y="188" font-size="11.5" fill="#68717B" text-anchor="middle">Avoids O(N²) memory growth · 64-atom Fe uses 234 MiB less peak VRAM than upstream QE</text>
+</svg>

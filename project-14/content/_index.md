@@ -10,12 +10,14 @@ sidebarText: "If I could give one piece of advice to new researchers, it would b
 
 → [**About Us**](/about-us/)
 
-→ [**GPSK-300: A Reciprocal-Space Diffusion Model for L1₀ Magnet Structure Prediction**](/gpsk-300/)
+→ [**GPSK-300**](/gpsk-300/)
 
-→ [**A Calibrated Screening Dataset of Magnetocrystalline Anisotropy for Rare-Earth-Free Magnet Discovery**](/magnet-anisotropy-dataset/)
+→ [**Rare-Earth-Free MAE Screening Dataset**](/magnet-anisotropy-dataset/)
 
-→ [**GPAC: An Exact, Executable Language for Crystal Structures**](/gpac/)
+→ [**GPAC**](/gpac/)
 
 → [**SOC-Enabled SCF Trajectories Dataset**](/soc-scf-trajectories/)
 
-→ [**REMAG: GPU-first SIESTA for magnetic materials**](/remag/)
+→ [**REMAG**](/remag/)
+
+→ [**Quantum-VYVANSE**](/quantum-vyvanse/)

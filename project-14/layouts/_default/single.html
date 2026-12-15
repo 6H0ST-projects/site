@@ -5,6 +5,12 @@
 {{ $remagMotion := resources.Get "js/remag-motion.js" | minify | fingerprint }}
 <script defer src="{{ $remagMotion.RelPermalink }}" integrity="{{ $remagMotion.Data.Integrity }}"></script>
 {{ end }}
+{{ if .Params.vyvanseIllustrated }}
+{{ $vyvStyles := resources.Get "css/vyvanse.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $vyvStyles.RelPermalink }}" integrity="{{ $vyvStyles.Data.Integrity }}">
+{{ $vyv3D := resources.Get "js/vyvanse-3d.js" | minify | fingerprint }}
+<script defer src="{{ $vyv3D.RelPermalink }}" integrity="{{ $vyv3D.Data.Integrity }}"></script>
+{{ end }}
 {{ if .Params.scfCorpus }}
 {{ $scfStyles := resources.Get "css/scf-corpus.css" | fingerprint }}
 <link rel="stylesheet" href="{{ $scfStyles.RelPermalink }}" integrity="{{ $scfStyles.Data.Integrity }}">

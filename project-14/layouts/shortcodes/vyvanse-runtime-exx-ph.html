@@ -1,0 +1,63 @@
+{{- $data := readFile "static/data/vyvanse/benchmark-data.json" | transform.Unmarshal -}}
+<figure class="vyv-runtime" id="figure-runtime-exx-ph">
+  <div class="vyv-figure-title">Hybrid functionals (HSE06 + SOC and collinear) &amp; phonon DFPT (ph.x)</div>
+  <div class="vyv-chart-subtitle">Idle NVIDIA H100 NVL · single MPI rank (-np 1, OMP_NUM_THREADS=1) · vs. upstream QE 7.6 GPU</div>
+  <div class="vyv-campaign-scope">Hatched bars mark upstream runs that hit the timeout limit (360 s on noncollinear HSE06+SOC and 600 s on 8-atom USPP Si<sub>8</sub>, still in outer EXX iteration 1). Speedups on those rows are lower bounds.</div>
+
+  <div class="vyv-section-divider">Noncollinear + SOC hybrid functionals (Quantum-VYVANSE spinor exx_bp extension)</div>
+  <div class="vyv-axis-label">Wall-clock seconds · linear 0–360 s scale</div>
+  <div class="vyv-axis" aria-hidden="true"><span>0</span><span>90</span><span>180</span><span>270</span><span>360 s</span></div>
+  {{ range $c := $data.nc_exx_soc }}
+  <div class="vyv-workflow">
+    <div class="vyv-workflow-heading">
+      <span>{{ $c.label }}</span>
+      <span class="vyv-speedup">{{ $c.speedup_prefix }}{{ printf "%.1f" $c.speedup }}× <small>wall</small></span>
+    </div>
+    <div class="vyv-workflow-scope">{{ $c.scope }}{{ if $c.exxinit_up }} · exxinit {{ $c.exxinit_up }} → {{ $c.exxinit_vy }}{{ else if $c.exxinit_vy }} · exxinit {{ $c.exxinit_vy }}{{ end }}{{ if $c.abs_dE_Ry }} · |ΔE| = {{ $c.abs_dE_Ry }} Ry{{ end }}{{ if $c.vyvanse_sp1_s }} · SP=1 {{ printf "%.2f" $c.vyvanse_sp1_s }} s{{ end }}</div>
+    <div class="vyv-runtime-row">
+      <div class="vyv-runtime-label"><span>Upstream QE 7.6 GPU</span><span>{{ if $c.upstream_timeout }}&gt;{{ printf "%.0f" $c.upstream_s }} s (timeout){{ else }}{{ printf "%.2f" $c.upstream_s }} s{{ end }}</span></div>
+      <div class="vyv-runtime-track" aria-hidden="true">
+        <span class="vyv-runtime-bar{{ if $c.upstream_timeout }} vyv-timeout{{ end }}" style="{{ printf "width: %.4f%%" (mul (div (math.Min (float $c.upstream_s) 360.0) 360.0) 100.0) | safeCSS }}"></span>
+      </div>
+    </div>
+    <div class="vyv-runtime-row vyv-candidate">
+      <div class="vyv-runtime-label"><span>Quantum-VYVANSE (FP64)</span><span>{{ printf "%.2f" $c.vyvanse_s }} s</span></div>
+      <div class="vyv-runtime-track" aria-hidden="true">
+        <span class="vyv-runtime-bar" style="{{ printf "width: %.4f%%" (mul (div (math.Min (float $c.vyvanse_s) 360.0) 360.0) 100.0) | safeCSS }}"></span>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+
+  <div class="vyv-section-divider">Collinear HSE06, collinear Fe₁₆ PBE, and phonon DFPT (built on Discovered Materials' dm_qe)</div>
+  <div class="vyv-axis-label">Wall-clock seconds · linear 0–100 s scale (Si₈ capped at 600 s timeout)</div>
+  <div class="vyv-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100+ s</span></div>
+  {{ range $c := $data.hybrids_and_ph }}
+  <div class="vyv-workflow">
+    <div class="vyv-workflow-heading">
+      <span>{{ $c.label }}</span>
+      <span class="vyv-speedup">{{ $c.speedup_prefix }}{{ printf "%.2f" $c.speedup }}× <small>wall</small></span>
+    </div>
+    <div class="vyv-workflow-scope">{{ $c.scope }}</div>
+    <div class="vyv-runtime-row">
+      <div class="vyv-runtime-label"><span>Upstream QE 7.6 GPU</span><span>{{ if $c.upstream_timeout }}&gt;600 s (timeout){{ else }}{{ printf "%.2f" $c.upstream_s }} s{{ end }}</span></div>
+      <div class="vyv-runtime-track" aria-hidden="true">
+        <span class="vyv-runtime-bar{{ if $c.upstream_timeout }} vyv-timeout{{ end }}" style="{{ printf "width: %.4f%%" (mul (div (math.Min (float $c.upstream_s) 100.0) 100.0) 100.0) | safeCSS }}"></span>
+      </div>
+    </div>
+    <div class="vyv-runtime-row vyv-candidate">
+      <div class="vyv-runtime-label"><span>Quantum-VYVANSE</span><span>{{ printf "%.2f" $c.vyvanse_s }} s</span></div>
+      <div class="vyv-runtime-track" aria-hidden="true">
+        <span class="vyv-runtime-bar" style="{{ printf "width: %.4f%%" (mul (div (math.Min (float $c.vyvanse_s) 100.0) 100.0) 100.0) | safeCSS }}"></span>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+
+  <div class="vyv-chart-key">
+    <span class="vyv-key-item"><span class="vyv-key-bar"></span> Upstream QE 7.6 GPU</span>
+    <span class="vyv-key-item"><span class="vyv-key-bar vyv-key-timeout"></span> Upstream timeout bound</span>
+    <span class="vyv-key-item"><span class="vyv-key-bar vyv-key-pink"></span> Quantum-VYVANSE</span>
+  </div>
+  <figcaption><strong>Figure 5.</strong> End-to-end wall-clock comparisons across noncollinear+SOC HSE06, collinear HSE06, collinear Fe<sub>16</sub> PBE, and silicon phonon DFPT (ph.x). Collinear EXX and GPU ph.x paths come from Discovered Materials' <code>dm_qe</code> base integrated into our unified tree, while noncollinear+SOC GPU <code>exxinit</code> and batched spinor <code>vexx</code> are original Quantum-VYVANSE extensions. Because <code>dm_qe</code> tracks upstream <code>q-e@develop</code>, collinear Si 10³, MoS₂, and Fe₁₆ match unmodified <code>q-e@develop</code> to 0.00e+00 Ry while differing slightly from the older <code>qe-7.6</code> tag due to upstream XC/EXX updates. All noncollinear+SOC and USPP Si HSE06 runs match <code>qe-7.6</code> to 0.00e+00 Ry.</figcaption>
+</figure>

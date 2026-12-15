@@ -1,0 +1,50 @@
+{{- $id := .Get "id" -}}
+{{- $scope := .Get "scope" -}}
+{{ if eq $id "k1" }}
+<script id="vyv-crystals-data" type="application/json">{{ readFile "static/data/vyvanse/crystals.json" | safeJS }}</script>
+{{ end }}
+<figure class="vyv-figure vyv-widget" id="figure-{{ $id }}">
+  <div class="vyv-figure-title">{{ .Get "title" }}</div>
+  {{ with $scope }}<div class="vyv-figure-scope">{{ . }}</div>{{ end }}
+
+  {{ if eq $id "k1" }}
+  <div class="vyv-controls">
+    <div class="vyv-buttons" role="group" aria-label="YCo5 crystallographic site filter">
+      <button type="button" data-k1-site="all" aria-pressed="true">All sites</button>
+      <button type="button" data-k1-site="Co3g" aria-pressed="false">Co 3g</button>
+      <button type="button" data-k1-site="Co2c" aria-pressed="false">Co 2c</button>
+      <button type="button" data-k1-site="Y1a" aria-pressed="false">Y 1a</button>
+    </div>
+    <label class="vyv-slider" for="vyv-k1-theta">
+      <span>Twist angle θ from c <output id="vyv-k1-theta-out">+12°</output></span>
+      <input id="vyv-k1-theta" type="range" min="-30" max="30" step="1" value="12">
+    </label>
+  </div>
+  <div class="vyv-pair">
+    <svg id="vyv-k1-crystal" class="vyv-orbit-svg" viewBox="0 0 300 300" role="img" aria-label="Exact YCo5 P6/mmm unit cell with magnetic moments rotated by angle theta"></svg>
+    <svg id="vyv-k1-plot" class="vyv-plot-svg" viewBox="0 0 340 300" role="img" aria-label="Anisotropy energy curvature and exact YCo5 site contributions"></svg>
+  </div>
+  <p class="vyv-readout" id="vyv-k1-readout" aria-live="polite"></p>
+  {{ end }}
+
+  {{ if eq $id "opencore" }}
+  <div class="vyv-controls">
+    <div class="vyv-buttons" role="group" aria-label="Rare-earth crystallographic site selector">
+      <button type="button" data-oc-site="nd4f" aria-pressed="true">Nd<sub>2</sub>Fe<sub>14</sub>B · Nd 4f</button>
+      <button type="button" data-oc-site="nd4g" aria-pressed="false">Nd<sub>2</sub>Fe<sub>14</sub>B · Nd 4g</button>
+      <button type="button" data-oc-site="smco5" aria-pressed="false">SmCo<sub>5</sub> · Sm 1a</button>
+    </div>
+    <label class="vyv-slider" for="vyv-oc-temp">
+      <span>Temperature T <output id="vyv-oc-temp-out">10 K</output></span>
+      <input id="vyv-oc-temp" type="range" min="10" max="300" step="5" value="10">
+    </label>
+  </div>
+  <div class="vyv-pair">
+    <svg id="vyv-oc-crystal" class="vyv-orbit-svg" viewBox="0 0 300 300" role="img" aria-label="Exact rare-earth local coordination polyhedron and 4f angular density"></svg>
+    <svg id="vyv-oc-plot" class="vyv-plot-svg" viewBox="0 0 340 300" role="img" aria-label="Temperature-dependent magnetic anisotropy K1(T) from 14-orbital multiplet CI"></svg>
+  </div>
+  <p class="vyv-readout" id="vyv-oc-readout" aria-live="polite"></p>
+  {{ end }}
+
+  <figcaption><strong>Figure {{ .Get "number" }}.</strong> {{ .Inner | markdownify }}</figcaption>
+</figure>

@@ -1,0 +1,30 @@
+{{- $data := readFile "static/data/vyvanse/benchmark-data.json" | transform.Unmarshal -}}
+{{- $sm := $data.feature3_opencore_4f.smco5 -}}
+{{- $nd := $data.feature3_opencore_4f.nd2fe14b -}}
+<aside class="vyv-card" id="opencore-verification" aria-labelledby="opencore-verification-title">
+  <div class="vyv-figure-title" id="opencore-verification-title">Rare-earth permanent-magnet benchmarks on SmCo<sub>5</sub> &amp; 68-atom Nd<sub>2</sub>Fe<sub>14</sub>B</div>
+  <p>Both calculations run spherical open-core 4f SCF with the rank-14 Pauli orthogonalization shift (Δ = 2.5 Ry) and smooth MC-PBE inside <code>pw.x</code> on a single H100, then pass the exported potential and spin-exchange fields to <code>companion/qe_opencore_4f_ci.py</code> for Fourier–Bessel crystal-field extraction and 14-spin-orbital multiplet CI.</p>
+  <div class="vyv-grid-2">
+    <div class="vyv-stat-box vyv-stat-pink">
+      <h4>SmCo<sub>5</sub> · Sm<sup>3+</sup> (4f<sup>5</sup>, {{ $sm.ci_dim }} determinants)</h4>
+      <dl>
+        <div><dt>Pauli ablation (Δ = 0 → 2.5 Ry)</dt><dd class="vyv-highlight">{{ $sm.delta0_leak_e }} → {{ $sm.delta25_leak_e }} e ({{ $sm.leak_reduction }}×)</dd></div>
+        <div><dt>Wybourne B<sub>20</sub></dt><dd>{{ printf "%+.2f" $sm.B20_meV }} meV</dd></div>
+        <div><dt>Open-core exchange B<sub>ex</sub><sup>OC</sup></dt><dd>{{ printf "%.2f" $sm.Bex_T }} T</dd></div>
+        <div><dt>300 K total K<sub>1</sub> (4f + 3d)</dt><dd class="vyv-highlight">+{{ printf "%.3f" $sm.K1_300K_meV }} meV/f.u. (+{{ printf "%.2f" $sm.K1_300K_MJm3 }} MJ/m³)</dd></div>
+        <div><dt>Full SCF + K<sub>1</sub> DFPT + CI wall</dt><dd>{{ printf "%.2f" $sm.total_wall_s }} s · {{ $sm.vram_MiB }} MiB</dd></div>
+      </dl>
+    </div>
+    <div class="vyv-stat-box vyv-stat-pink">
+      <h4>Nd<sub>2</sub>Fe<sub>14</sub>B (68 atoms) · Nd<sup>3+</sup> (4f<sup>3</sup>, {{ $nd.ci_dim }} determinants)</h4>
+      <dl>
+        <div><dt>SCF convergence (single H100)</dt><dd>{{ printf "%.2f" $nd.scf_wall_s }} s · {{ $nd.scf_iters }} iters · {{ $nd.vram_MiB }} MiB</dd></div>
+        <div><dt>Nd(4f) B<sub>20</sub> / B<sub>ex</sub><sup>OC</sup></dt><dd>+{{ printf "%.2f" $nd.Nd4f_B20_meV }} meV / {{ printf "%.2f" $nd.Nd4f_Bex_T }} T</dd></div>
+        <div><dt>Nd(4g) B<sub>20</sub> / B<sub>ex</sub><sup>OC</sup></dt><dd>+{{ printf "%.2f" $nd.Nd4g_B20_meV }} meV / {{ printf "%.2f" $nd.Nd4g_Bex_T }} T</dd></div>
+        <div><dt>Easy-cone canting (10 K) &amp; T<sub>SR</sub></dt><dd class="vyv-highlight">θ<sub>eq</sub> = {{ printf "%.0f" $nd.theta_10K_deg }}° · T<sub>SR</sub> = {{ printf "%.1f" $nd.T_SR_K }} K (135 K exp)</dd></div>
+        <div><dt>300 K total K<sub>1</sub> (4f + 3d)</dt><dd class="vyv-highlight">+{{ printf "%.3f" $nd.K1_300K_meV }} meV/f.u. (+{{ printf "%.2f" $nd.K1_300K_MJm3 }} MJ/m³ vs 4.9 exp)</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="vyv-card-note">Standard mixing required 105 SCF iterations on 68-atom Nd<sub>2</sub>Fe<sub>14</sub>B, whereas Stoner–LDOS preconditioning converges the same open-core Hamiltonian in 30 iterations at 21.2 GiB peak VRAM.</p>
+</aside>

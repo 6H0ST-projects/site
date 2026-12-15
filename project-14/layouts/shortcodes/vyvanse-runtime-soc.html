@@ -1,0 +1,67 @@
+{{- $data := readFile "static/data/vyvanse/benchmark-data.json" | transform.Unmarshal -}}
+<figure class="vyv-runtime" id="figure-runtime-soc">
+  <div class="vyv-figure-title">Noncollinear + SOC magnetic SCF wall time on one H100 NVL</div>
+  <div class="vyv-chart-subtitle">Single MPI rank (-np 1, OMP_NUM_THREADS=1) · identical inputs, cutoffs, k-meshes, and conv_thr</div>
+  <div class="vyv-campaign-scope">9 magnetic SOC benchmarks · <strong>{{ printf "%.2f" $data.soc_scf.geomean_speedup }}× geometric mean</strong> ({{ printf "%.2f" $data.soc_scf.aggregate_upstream_s }} s → {{ printf "%.2f" $data.soc_scf.aggregate_vyvanse_s }} s aggregate, {{ printf "%.2f" $data.soc_scf.aggregate_speedup }}×) · |ΔE| ≤ 3×10<sup>−8</sup> Ry · ΔMAE = 0.0000 meV</div>
+  <div class="vyv-axis-label">End-to-end wall-clock seconds · common linear scale</div>
+  <div class="vyv-axis" aria-hidden="true"><span>0</span><span>125</span><span>250</span><span>375</span><span>500 s</span></div>
+  {{ range $c := $data.soc_scf.cases }}
+  <div class="vyv-workflow">
+    <div class="vyv-workflow-heading">
+      <span>{{ $c.label }}</span>
+      <span class="vyv-speedup">{{ printf "%.2f" $c.speedup }}× <small>faster</small></span>
+    </div>
+    <div class="vyv-workflow-scope">{{ $c.scope }} · {{ $c.upstream_iters }} → {{ $c.vyvanse_iters }} iters · |ΔE| = {{ $c.abs_dE_Ry }} Ry{{ if lt $c.delta_vram_MiB 0 }} · <strong>{{ $c.delta_vram_MiB }} MiB VRAM</strong>{{ end }}</div>
+    <div class="vyv-runtime-row">
+      <div class="vyv-runtime-label"><span>Upstream QE 7.6 GPU</span><span>{{ printf "%.2f" $c.upstream_s }} s</span></div>
+      <div class="vyv-runtime-track" aria-hidden="true">
+        <span class="vyv-runtime-bar" style="{{ printf "width: %.4f%%" (mul (div (float $c.upstream_s) 500.0) 100.0) | safeCSS }}"></span>
+      </div>
+    </div>
+    <div class="vyv-runtime-row vyv-candidate">
+      <div class="vyv-runtime-label"><span>Quantum-VYVANSE</span><span>{{ printf "%.2f" $c.vyvanse_s }} s</span></div>
+      <div class="vyv-runtime-track" aria-hidden="true">
+        <span class="vyv-runtime-bar" style="{{ printf "width: %.4f%%" (mul (div (float $c.vyvanse_s) 500.0) 100.0) | safeCSS }}"></span>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+  <div class="vyv-chart-key">
+    <span class="vyv-key-item"><span class="vyv-key-bar"></span> Upstream QE 7.6 GPU</span>
+    <span class="vyv-key-item"><span class="vyv-key-bar vyv-key-pink"></span> Quantum-VYVANSE</span>
+  </div>
+  <figcaption><strong>Figure 4.</strong> End-to-end wall-clock runtime across all nine noncollinear+SOC benchmarks on an idle NVIDIA H100 NVL (NVHPC 25.5 / CUDA 12.9). Common linear 0–500 s axis. On 64-atom Fe (Fe<sub>64</sub> SOC), 1D phase-tiled projectors also reduce peak VRAM from 21,413 to 21,179 MiB (−234 MiB). <a href="/data/vyvanse/benchmark-data.json">Download full benchmark JSON</a>.</figcaption>
+</figure>
+
+<details class="vyv-history">
+  <summary>Optional CUDA MPS multi-pool scaling (-np N -nk N on one H100 vs. single-rank upstream QE 7.6)</summary>
+  <p>Running multiple k-point pools under NVIDIA CUDA MPS on a single H100 pushes YFe₁₁Ti 4³ to 16.10× (24.05 s) and YFe₁₁Ti 2³ to 7.54× (10.28 s) at higher VRAM. Single-rank results remain the primary benchmark.</p>
+  <div class="vyv-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Benchmark</th>
+          <th scope="col">Pools (-nk)</th>
+          <th scope="col">Upstream (-np 1)</th>
+          <th scope="col">VYVANSE (MPS)</th>
+          <th scope="col">|ΔE| (Ry)</th>
+          <th scope="col">Peak VRAM</th>
+          <th scope="col">Speedup</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $m := $data.soc_scf.mps_cases }}
+        <tr>
+          <th scope="row"><code>{{ $m.id }}</code></th>
+          <td>{{ $m.nk }}</td>
+          <td>{{ printf "%.2f" $m.upstream_s }} s</td>
+          <td>{{ printf "%.2f" $m.mps_s }} s ({{ $m.iters }} it)</td>
+          <td>{{ $m.abs_dE_Ry }}</td>
+          <td>{{ $m.vram_MiB }} MiB</td>
+          <td class="vyv-accent">{{ printf "%.2f" $m.speedup }}×</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</details>
